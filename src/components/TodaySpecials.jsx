@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useCountdown, formatCountdown } from "../hooks/useCountdown.js";
+import { useSpecials } from "../hooks/useSpecials.js";
 
 function SpecialCard({ vendor, item }) {
   const remaining = useCountdown(item.specialEndsAt);
@@ -18,12 +19,9 @@ function SpecialCard({ vendor, item }) {
   );
 }
 
+// Menus now live in Firestore, so the specials come from a live hook, not vendor.menu.
 function TodaySpecials({ vendors }) {
-  const specials = vendors.flatMap((vendor) =>
-    vendor.menu
-      .filter((item) => item.special && item.available)
-      .map((item) => ({ vendor, item })),
-  );
+  const specials = useSpecials(vendors);
 
   if (specials.length === 0) return null;
 
