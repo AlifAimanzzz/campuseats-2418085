@@ -8,6 +8,8 @@ const MESSAGES = {
     "An account with this email already exists. Log in instead.",
   "auth/weak-password": "Password must be at least 6 characters.",
   "auth/too-many-requests": "Too many attempts. Wait a minute and try again.",
+  "auth/operation-not-allowed":
+    "Email/password sign-in is not enabled in the Firebase console.",
   "auth/popup-closed-by-user": "Google sign-in was cancelled.",
   "auth/network-request-failed":
     "No connection. Check your internet and try again.",

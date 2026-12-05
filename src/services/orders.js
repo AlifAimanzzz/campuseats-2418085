@@ -29,6 +29,7 @@ export async function placeOrders(user, cart, details) {
       pickupTime: details.pickupTime,
       vendorId,
       vendorName: lines[0].item.vendorName,
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
       items: lines.map(({ item, qty }) => ({
         itemId: item.id,
         name: item.name,
@@ -72,3 +73,21 @@ export function cancelOrder(orderId) {
   // TODO 5 (done): must RETURN the promise, or the page never waits for it
   return deleteDoc(doc(db, "orders", orderId));
 }
+
+export const STATUSES = ["Received", "Preparing", "Ready", "Collected"];
+
+// The vendor's live list of orders for their own stall.
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(
+    collection(db, "orders"),
+    where("vendorOwnerUid", "==", ownerUid),
+  );
+  return onSnapshot(
+    q,
+    (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    onError,
+  );
+}
+
+export const updateOrderStatus = (orderId, status) =>
+  updateDoc(doc(db, "orders", orderId), { status });
